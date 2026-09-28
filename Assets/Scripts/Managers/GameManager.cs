@@ -5,6 +5,8 @@ namespace PVZ_MVS.Scripts.Managers
 {
     public class GameManager : MonoBehaviour
     {
+        public static GameManager Instance { get; private set; }
+
         private enum GameState
         {
             Preparing,
@@ -19,14 +21,60 @@ namespace PVZ_MVS.Scripts.Managers
 
         public event Action OnGameWon;
         public event Action OnGameLost;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            Instance = null;
+        }
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Debug.LogError(
+                    $"Scene chi duoc co mot {nameof(GameManager)}. " +
+                    $"Dang huy instance trung lap tren {name}.",
+                    this);
+
+                enabled = false;
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+        }
+
         private void OnEnable()
         {
+            if (Instance != this)
+            {
+                return;
+            }
+
+            if (_waveManager == null)
+            {
+                Debug.LogError($"{name} chua duoc gan WaveManager.", this);
+                return;
+            }
+
             _waveManager.OnAllWavesCompleted += HandleVictory;
         }
 
         private void OnDisable()
         {
-            _waveManager.OnAllWavesCompleted -= HandleVictory;
+            if (_waveManager != null)
+            {
+                _waveManager.OnAllWavesCompleted -= HandleVictory;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
         }
 
         private void Start()
@@ -37,7 +85,7 @@ namespace PVZ_MVS.Scripts.Managers
 
         public void StartGame()
         {
-            if (_state != GameState.Preparing)
+            if (Instance != this || _state != GameState.Preparing)
             {
                 return;
             }
@@ -48,7 +96,7 @@ namespace PVZ_MVS.Scripts.Managers
 
         private void HandleVictory()
         {
-            if (_state != GameState.Playing)
+            if (Instance != this || _state != GameState.Playing)
             {
                 return;
             }
@@ -60,7 +108,7 @@ namespace PVZ_MVS.Scripts.Managers
         }
         public void GameOver()
         {
-            if (_state != GameState.Playing)
+            if (Instance != this || _state != GameState.Playing)
             {
                 return;
             }

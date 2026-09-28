@@ -5379,6 +5379,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8b1efadb33c03e54a81338be20aee666, type: 2}
   - {fileID: 11400000, guid: 0bcd0ebbd6798a0439eeabde5a74b36f, type: 2}
   - {fileID: 11400000, guid: bd0bbddafc8d61048a18fb232cb802de, type: 2}
+  - {fileID: 11400000, guid: 988fd7f3805d3ce48a0dec995a64fa68, type: 2}
   _maxSelectedPlants: 9
   _plantPool: {fileID: 1064442307}
   _selectionCardPrefab: {fileID: 9178597144945891180, guid: 2e3400a59cec08d42a708e85467a915f, type: 3}
