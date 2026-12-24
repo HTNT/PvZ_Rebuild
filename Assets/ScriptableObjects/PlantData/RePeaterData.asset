@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: RePeaterData
   m_EditorClassIdentifier: Assembly-CSharp::PVZ_MVS.Scripts.Data.RePeater
   _plantName: RePeater
-  _cost: 1
+  _cost: 175
+  _cooldown: 6
   _maxHp: 250
   _icon: {fileID: 0}
   _prefab: {fileID: 851673700567478851, guid: ab841921715aaae4d9f8d51fb79b5ec3, type: 3}
   _description: 
-  _damage: 220
+  _damage: 20
   _attackRange: 0
   _attackCooldown: 1
   _projectilePrefab: {fileID: 8295773400732481488, guid: bd763033faca59c40bd34d5330332b1a, type: 3}

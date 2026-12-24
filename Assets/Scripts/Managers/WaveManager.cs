@@ -23,9 +23,16 @@ namespace PVZ_MVS.Scripts.Managers
         private int _currentWaveIndex = -1;
         private int _currentEntryIndex;
         private int _spawnedInCurrentEntry;
+        [SerializeField, Min(0)] private float _setupSeconds = 15f;
         private float _spawnTimer;
+        public float PreparationRemaining => _currentWaveIndex == 0 && Spawned == 0
+            ? Mathf.Max(0f, _spawnTimer) : 0f;
 
-        public int CurrentWaveNumber => _currentWaveIndex + 1;
+        public int WaveCount => _waves?.Length ?? 0;
+        public int CurrentWaveNumber => Mathf.Min(_currentWaveIndex + 1, WaveCount);
+        public int Spawned { get; private set; }
+        public int WaveSize { get; private set; }
+        public event Action OnProgress;
         public bool IsComplete => _state == WaveState.Complete;
 
         public event Action<int> OnWaveStarted;
@@ -129,6 +136,8 @@ namespace PVZ_MVS.Scripts.Managers
             }
 
             _spawnedInCurrentEntry++;
+            Spawned++;
+            OnProgress?.Invoke();
 
             if (_spawnedInCurrentEntry < entry.Count){
                 _spawnTimer = entry.SpawnInterval;
@@ -172,9 +181,12 @@ namespace PVZ_MVS.Scripts.Managers
                 return;
             }
 
+            Spawned = 0;
+            WaveSize = 0;
+            foreach (var entry in wave.SpawnEntries) WaveSize += entry.Count;
             _currentEntryIndex = 0;
             _spawnedInCurrentEntry = 0;
-            _spawnTimer = 0f;
+            _spawnTimer = _currentWaveIndex == 0 ? _setupSeconds : 0f;
             _state = WaveState.Spawning;
 
             OnWaveStarted?.Invoke(CurrentWaveNumber);

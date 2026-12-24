@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PVZ_MVS.Scripts.Data.SunFlower
   _plantName: SunFlower
   _cost: 50
+  _cooldown: 5
   _maxHp: 200
   _icon: {fileID: 0}
   _prefab: {fileID: 2418148082118208432, guid: 4f1e9cef6fc7afc4d86946bbf63a8a81, type: 3}

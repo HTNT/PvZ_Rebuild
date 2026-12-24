@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PVZ_MVS.Scripts.Data.WallNut
   _plantName: WallNut
   _cost: 50
+  _cooldown: 12
   _maxHp: 2000
   _icon: {fileID: 0}
   _prefab: {fileID: 465217476578105756, guid: 39b1f5ce752227a46ba49e2a038537b4, type: 3}
