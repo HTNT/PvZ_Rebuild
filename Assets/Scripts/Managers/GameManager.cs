@@ -11,6 +11,7 @@ namespace PVZ_MVS.Scripts.Managers
         {
             Preparing,
             Playing,
+            Paused,
             Won,
             Lost
         }
@@ -95,6 +96,16 @@ namespace PVZ_MVS.Scripts.Managers
             _state = GameState.Playing;
             _waveManager.StartWaves();
             return true;
+        }
+
+        public bool IsPaused => _state == GameState.Paused;
+        public WaveManager Waves => _waveManager;
+
+        public void TogglePause()
+        {
+            if (!IsPlaying && !IsPaused) return;
+            _state = IsPlaying ? GameState.Paused : GameState.Playing;
+            Time.timeScale = IsPaused ? 0f : 1f;
         }
 
         private void HandleVictory()

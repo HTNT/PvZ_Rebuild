@@ -18,8 +18,12 @@ namespace PVZ_MVS.Scripts.UI
         private PlantData _plantData;
         private PlantPlacement _plantPlacement;
 
+        private Image _frame;
+        private Image Frame => _frame != null ? _frame : _frame = _iconImage.transform.parent.GetComponent<Image>();
+
         private void Awake()
         {
+            CardStyle.Apply(_nameText, _costText);
             if (_button != null)
             {
                 _button.onClick.AddListener(SelectPlant);
@@ -68,6 +72,7 @@ namespace PVZ_MVS.Scripts.UI
             }
 
             _plantData = plantData;
+            Frame.color = Color.white;
 
             if (_emptyVisual != null)
             {
@@ -81,6 +86,8 @@ namespace PVZ_MVS.Scripts.UI
 
             if (_iconImage != null)
             {
+                _iconImage.preserveAspect = true;
+                _iconImage.enabled = true;
                 _iconImage.sprite = plantData.Icon;
             }
 
@@ -97,6 +104,7 @@ namespace PVZ_MVS.Scripts.UI
         public void Clear()
         {
             _plantData = null;
+            Frame.color = new Color(.13f,.26f,.26f,.7f);
             _plantPlacement = null;
 
             if (_emptyVisual != null)
@@ -111,6 +119,7 @@ namespace PVZ_MVS.Scripts.UI
 
             if (_iconImage != null)
             {
+                _iconImage.enabled = false;
                 _iconImage.sprite = null;
             }
 
@@ -128,6 +137,23 @@ namespace PVZ_MVS.Scripts.UI
             {
                 _button.interactable = false;
             }
+        }
+
+        private int _seconds = -1;
+
+        private void Update()
+        {
+            if (_plantPlacement == null || _plantData == null) return;
+            int seconds = Mathf.CeilToInt(_plantPlacement.Remaining(_plantData));
+            bool ready = _plantPlacement.CanPlant(_plantData);
+            bool selected = _plantPlacement.Selected == _plantData;
+            _button.interactable = ready && GameManager.Instance.IsPlaying;
+            _iconImage.color = ready ? Color.white : new Color(.48f, .48f, .48f, .7f);
+            Frame.color = selected
+                ? new Color(.45f, .95f, .65f) : Color.white;
+            if (_seconds == seconds) return;
+            _seconds = seconds;
+            _costText.text = seconds > 0 ? seconds + "s" : _plantData.Cost.ToString();
         }
 
         private void SelectPlant()

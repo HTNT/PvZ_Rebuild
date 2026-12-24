@@ -646,7 +646,7 @@ MonoBehaviour:
   _iconImage: {fileID: 7127679414821664260}
   _nameText: {fileID: 6826503474903039950}
   _costText: {fileID: 3439238377502884209}
-  _backgroundImage: {fileID: 0}
+  _backgroundImage: {fileID: 4578827592713240689}
   _button: {fileID: 1294966048593106303}
   _normalColor: {r: 1, g: 1, b: 1, a: 1}
   _selectedColor: {r: 0, g: 1, b: 0, a: 1}
