@@ -16,6 +16,8 @@ namespace PVZ_MVS.Scripts.Plants
         }
         private void RePeaterShoot()
         {
+            FindTarget();
+            if (!HasTargetInLane) return;
             GameObject projectileObject = Instantiate(
                 ShooterData.ProjectilePrefab,
                 _firePoint.position,

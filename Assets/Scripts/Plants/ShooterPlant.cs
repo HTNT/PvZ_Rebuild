@@ -9,7 +9,6 @@ namespace PVZ_MVS.Scripts.Plants
 {
     public abstract class ShooterPlant : Plant{
         // Runtime State
-        private Transform _currentTarget;
         private float _attackTimer;
         private bool _isInitialized;
         private bool _hasTargetInLane;
@@ -36,7 +35,7 @@ namespace PVZ_MVS.Scripts.Plants
 
         // Unity Callback
         protected virtual void Update(){
-            if (!_isInitialized)
+            if (!_isInitialized || Time.timeScale == 0f)
             {
                 return;
             }
@@ -53,7 +52,7 @@ namespace PVZ_MVS.Scripts.Plants
                 return;
             }
 
-            _hasTargetInLane = _zombieManager.HasZombieInLane(_lane);
+            _hasTargetInLane = _zombieManager.HasTargetAhead(_lane, transform.position.x, ShooterData.AttackRange);
         }
 
         protected virtual void HandleAttack(){
