@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 1720510150525744785}
   - component: {fileID: 5141916772644519757}
   - component: {fileID: 6790234448954923497}
+  - component: {fileID: 6418679720287208003}
+  - component: {fileID: 1602795731796655042}
   m_Layer: 0
   m_Name: RePeater
   m_TagString: Plant
@@ -117,8 +119,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6272940626719405594}
-  - component: {fileID: 6418679720287208003}
-  - component: {fileID: 1602795731796655042}
   m_Layer: 0
   m_Name: FirePoint
   m_TagString: Untagged
@@ -148,7 +148,7 @@ Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6252933271553056556}
+  m_GameObject: {fileID: 851673700567478851}
   m_BodyType: 2
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
@@ -174,7 +174,7 @@ BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6252933271553056556}
+  m_GameObject: {fileID: 851673700567478851}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
