@@ -6,6 +6,23 @@ using PVZ_MVS.Scripts.Managers;
 
 namespace PVZ_MVS.Scripts.UI
 {
+    internal static class CardStyle
+    {
+        public static void Apply(TMP_Text name, TMP_Text cost)
+        {
+            foreach (var text in new[] { name, cost })
+            {
+                var panel = text.transform.parent;
+                panel.GetComponent<Image>().color = new Color32(20, 49, 49, 255);
+                panel.GetComponent<LayoutElement>().flexibleHeight = 2.4f;
+                text.color = text == cost ? new Color32(255, 223, 105, 255) : Color.white;
+                text.fontSizeMin = 12;
+                text.fontSizeMax = text == cost ? 24 : 19;
+                text.fontStyle = FontStyles.Bold;
+            }
+        }
+    }
+
     public class PlantSelectionCardUI : MonoBehaviour
     {
         [SerializeField] private PlantData _plantData;
@@ -37,6 +54,14 @@ namespace PVZ_MVS.Scripts.UI
 
         private void Awake()
         {
+            CardStyle.Apply(_nameText, _costText);
+            GardenArt.Skin(_backgroundImage, "Paper");
+            var layout = GetComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(10, 10, 10, 14);
+            _normalColor = Color.white;
+            _selectedColor = new Color(.55f, 1f, .79f);
+            _nameText.fontSizeMax = 25;
+            _costText.fontSizeMax = 28;
             RefreshView();
 
             if (_button != null)
@@ -72,6 +97,7 @@ namespace PVZ_MVS.Scripts.UI
 
             if (_iconImage != null)
             {
+                _iconImage.preserveAspect = true;
                 _iconImage.sprite = _plantData.Icon;
             }
 
@@ -90,6 +116,10 @@ namespace PVZ_MVS.Scripts.UI
         {
             if (_backgroundImage != null)
             {
+                _iconImage.transform.parent.GetComponent<Image>().color = isSelected
+                    ? new Color32(136, 230, 163, 255) : new Color32(255, 245, 206, 255);
+                _costText.text = _plantData.Cost.ToString();
+                _nameText.color = isSelected ? new Color32(149, 250, 178, 255) : Color.white;
                 _backgroundImage.color =
                     isSelected ? _selectedColor : _normalColor;
             }

@@ -9,6 +9,8 @@ namespace PVZ_MVS.Scripts.Managers
 
         private List<Zombie>[] _zombiesByLane;
 
+        public int LaneCount => _laneCount;
+
         public int ActiveZombieCount{
             get{
                 int count = 0;
@@ -57,7 +59,7 @@ namespace PVZ_MVS.Scripts.Managers
             _zombiesByLane[lane].Remove(zombie);
         }
 
-        public bool HasZombieInLane(int lane){
+        public bool HasTargetAhead(int lane, float x, float range){
             if (!IsValidLane(lane)){
                 return false;
             }
@@ -65,12 +67,17 @@ namespace PVZ_MVS.Scripts.Managers
             List<Zombie> zombieLane = _zombiesByLane[lane];
 
             for (int i = zombieLane.Count - 1; i >= 0; i--){
-                if (zombieLane[i] == null){
+                var zombie = zombieLane[i];
+                if (zombie == null){
                     zombieLane.RemoveAt(i);
+                    continue;
                 }
+                float distance = zombie.transform.position.x - x;
+                if (zombie.CurrentHp > 0 && distance >= 0 && (range <= 0 || distance <= range))
+                    return true;
             }
 
-            return zombieLane.Count > 0;
+            return false;
         }
 
         public Zombie GetFirstZombieInLane(int lane){

@@ -1,55 +1,50 @@
-using UnityEngine;
-using PVZ_MVS.Scripts.Interfaces;
-using PVZ_MVS.Scripts.Managers;
 using PVZ_MVS.Scripts.Data;
 using PVZ_MVS.Scripts.Projectiles;
-using PVZ_MVS.Scripts.RuntimeContext;
+using PVZ_MVS.Scripts.Zombies;
+using UnityEngine;
 
 namespace PVZ_MVS.Scripts.Plants
 {
     public class PotatoMine : Plant
     {
-        private bool _isInitialized;
-        //private enum _state;
-        private int _damage;
+        private bool _detonated;
 
-        protected PotatoMineData PotatoMineData => (PotatoMineData)Data;
+        private float _readyAt;
+        public bool Armed => Time.time >= _readyAt;
 
-        public override void Initialize(PlantRuntimeContext context){
+        public override void Initialize(RuntimeContext.PlantRuntimeContext context)
+        {
             base.Initialize(context);
-            _isInitialized = true;
-            
+            _readyAt = Time.time + ((PotatoMineData)Data).TimeGrow;
+            GetComponent<SpriteRenderer>().color = Color.gray;
+            StartCoroutine(Arm());
         }
 
-        private void Update(){
-            if(_isInitialized){
-                return;
-            }
-        }
-        protected override void Die(){
-            Blast();
-            Destroy(gameObject);
-        }
-        private void Blast(){
-            GameObject explosionObject = Instantiate(
-                PotatoMineData.ExplosionPrefab,
-                transform.position,
-                Quaternion.identity);
-
-            Explosion explosion = explosionObject.GetComponent<Explosion>();
-
-            if (explosion == null)
-            {
-                Debug.LogError("Projectile prefab cần có component Projectile.");
-                Destroy(explosionObject);
-                return;
-            }
-
-            explosion.Initialize(PotatoMineData.Damage);
+        private System.Collections.IEnumerator Arm()
+        {
+            yield return new WaitUntil(() => Armed);
+            GetComponent<SpriteRenderer>().color = Color.white;
         }
 
-        protected virtual void OnTriggerEnter2D(Collider2D collider){
-            Die();
+        private void OnTriggerEnter2D(Collider2D other) => TryDetonate(other);
+        private void OnTriggerStay2D(Collider2D other) => TryDetonate(other);
+
+        private void TryDetonate(Collider2D other)
+        {
+            if (Armed && other.GetComponentInParent<Zombie>() != null)
+                Die();
+        }
+
+        protected override void Die()
+        {
+            if (_detonated) return;
+            _detonated = true;
+
+            if (!Armed) { base.Die(); return; }
+            var mine = (PotatoMineData)Data;
+            var blast = Instantiate(mine.ExplosionPrefab, transform.position, Quaternion.identity);
+            blast.GetComponent<Explosion>().Initialize(mine.Damage);
+            base.Die();
         }
     }
 }

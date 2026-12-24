@@ -11,6 +11,7 @@ namespace PVZ_MVS.Scripts.Managers
         {
             Preparing,
             Playing,
+            Paused,
             Won,
             Lost
         }
@@ -19,6 +20,7 @@ namespace PVZ_MVS.Scripts.Managers
 
         private GameState _state = GameState.Preparing;
 
+        public bool IsPlaying => _state == GameState.Playing;
         public event Action OnGameWon;
         public event Action OnGameLost;
 
@@ -59,6 +61,7 @@ namespace PVZ_MVS.Scripts.Managers
             }
 
             _waveManager.OnAllWavesCompleted += HandleVictory;
+            _waveManager.OnWaveFailed += GameOver;
         }
 
         private void OnDisable()
@@ -66,6 +69,7 @@ namespace PVZ_MVS.Scripts.Managers
             if (_waveManager != null)
             {
                 _waveManager.OnAllWavesCompleted -= HandleVictory;
+                _waveManager.OnWaveFailed -= GameOver;
             }
         }
 
@@ -83,15 +87,25 @@ namespace PVZ_MVS.Scripts.Managers
             _state = GameState.Preparing;
         }
 
-        public void StartGame()
+        public bool TryStartGame()
         {
-            if (Instance != this || _state != GameState.Preparing)
-            {
-                return;
-            }
+            if (Instance != this || _state != GameState.Preparing
+                || _waveManager == null || !_waveManager.CanStart())
+                return false;
 
             _state = GameState.Playing;
             _waveManager.StartWaves();
+            return true;
+        }
+
+        public bool IsPaused => _state == GameState.Paused;
+        public WaveManager Waves => _waveManager;
+
+        public void TogglePause()
+        {
+            if (!IsPlaying && !IsPaused) return;
+            _state = IsPlaying ? GameState.Paused : GameState.Playing;
+            Time.timeScale = IsPaused ? 0f : 1f;
         }
 
         private void HandleVictory()

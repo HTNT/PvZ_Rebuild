@@ -88,10 +88,19 @@ namespace PVZ_MVS.Scripts.Zombies
 
         public virtual void TakeDamage(int damage){
             _currentHp -= damage;
+            if (_currentHp > 0)
+            {
+                var sprite = GetComponent<SpriteRenderer>();
+                sprite.color = new Color(1f, .45f, .45f);
+                CancelInvoke(nameof(ResetTint));
+                Invoke(nameof(ResetTint), .12f);
+            }
             if(_currentHp <=0){
                 Die();
             }
         }
+
+        private void ResetTint() => GetComponent<SpriteRenderer>().color = Color.white;
 
         protected virtual void Die(){
             Destroy(gameObject);

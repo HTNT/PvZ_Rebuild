@@ -1,43 +1,25 @@
+using System.Collections.Generic;
+using PVZ_MVS.Scripts.Zombies;
 using UnityEngine;
-using PVZ_MVS.Scripts.Interfaces;
+
 namespace PVZ_MVS.Scripts.Projectiles
 {
     public class Explosion : MonoBehaviour
     {
-        [SerializeField, Min(0f)] private float _lifeTime = 2f;
-        private int _damaged;
+        [SerializeField, Min(0f)] private float _lifeTime = 1f;
+        [SerializeField, Min(0.01f)] private float _radius = 1f;
 
-        public int Damage => _damaged;
-
-        public virtual void Initialize(int damage){
-                _damaged = damage;
-            }
-        private void Start(){
-            Destroy(gameObject, _lifeTime);
-        }
-        protected virtual void Update(){
-
-        }
-
-        protected virtual void OnTriggerEnter2D(Collider2D collider){
-            Component[] components = collider.GetComponents<Component>();
-            
-
-            foreach (Component component in components)
+        public void Initialize(int damage)
+        {
+            // Resolve damage once. The remaining lifetime is visual only.
+            var hit = new HashSet<Zombie>();
+            foreach (var collider in Physics2D.OverlapCircleAll(transform.position, _radius))
             {
-                IDamageable damageable = component.GetComponent<IDamageable>();
-                if(!component.CompareTag("Zombie")){
-                    continue;
-                }
-                if (damageable == null)
-                {
-                    continue;
-                }
-                damageable.TakeDamage(_damaged);
-                Debug.Log(component.GetType().Name);
+                var zombie = collider.GetComponentInParent<Zombie>();
+                if (zombie != null && hit.Add(zombie))
+                    zombie.TakeDamage(damage);
             }
-            
-            Destroy(gameObject);
+            Destroy(gameObject, _lifeTime);
         }
     }
 }

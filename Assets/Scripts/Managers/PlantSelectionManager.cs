@@ -28,9 +28,12 @@ namespace PVZ_MVS.Scripts.Managers
         private readonly List<PlantData> _selectedPlants = new();
         private readonly List<PlantSelectionCardUI> _selectionCards = new();
         private bool _isSelectionLocked;
+        private TMPro.TMP_Text _selectionCount;
 
         private void Awake()
         {
+            _selectedSlots[0].transform.parent.GetComponent<Image>().enabled = false;
+            _selectionCount = GardenArt.Selection(transform, _plantPool, _resetButton, _playButton);
             CreateSelectionCards();
 
             if (_resetButton != null)
@@ -101,14 +104,12 @@ namespace PVZ_MVS.Scripts.Managers
                 return;
             }
 
+            if (_gameManager == null || !_gameManager.TryStartGame())
+                return;
+
             _isSelectionLocked = true;
             LockSelectedBar();
             gameObject.SetActive(false);
-
-            if (_gameManager != null)
-            {
-                _gameManager.StartGame();
-            }
         }
 
         private void CreateSelectionCards()
@@ -156,6 +157,9 @@ namespace PVZ_MVS.Scripts.Managers
                 );
             }
 
+            _selectionCount.text = _selectedPlants.Count == 0
+                ? "Pick at least one plant to start"
+                : $"{_selectedPlants.Count} of {_selectionCards.Count} selected";
             if (_playButton != null)
             {
                 _playButton.interactable = _selectedPlants.Count > 0;

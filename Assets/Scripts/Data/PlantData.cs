@@ -5,6 +5,8 @@ namespace PVZ_MVS.Scripts.Data
     public abstract class PlantData : ScriptableObject{
         [SerializeField] private string _plantName;
         [SerializeField] private int _cost;
+        [SerializeField, Min(0)] private float _cooldown;
+        public float Cooldown => _cooldown;
         [SerializeField] private int _maxHp;
         [SerializeField] private Sprite _icon;
         [SerializeField] private GameObject _prefab;

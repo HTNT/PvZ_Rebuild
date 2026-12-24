@@ -106,3 +106,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PVZ_MVS.Scripts.Projectiles.Explosion
   _lifeTime: 1
+  _radius: 1

@@ -11,6 +11,8 @@ namespace PVZ_MVS.Scripts.UI
 
         private void Awake()
         {
+            GardenArt.Result(_winPanel.transform, true);
+            GardenArt.Result(_losePanel.transform, false);
             _winPanel.SetActive(false);
             _losePanel.SetActive(false);
         }
