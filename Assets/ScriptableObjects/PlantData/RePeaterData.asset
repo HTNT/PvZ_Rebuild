@@ -16,7 +16,7 @@ MonoBehaviour:
   _cost: 175
   _cooldown: 6
   _maxHp: 250
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b25ab410523c08b91d1a70c024b5407b, type: 3}
   _prefab: {fileID: 851673700567478851, guid: ab841921715aaae4d9f8d51fb79b5ec3, type: 3}
   _description: 
   _damage: 20
