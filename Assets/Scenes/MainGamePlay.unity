@@ -5549,6 +5549,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbb2fa7beb5d11145b38b78953c4e437, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PVZ_MVS.Scripts.Managers.GameOverZone
+  _gridManager: {fileID: 2042950401}
   _gameManager: {fileID: 1757824436}
 --- !u!1 &1166907353
 GameObject:
@@ -6448,7 +6449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PVZ_MVS.Scripts.Managers.ZombieSpawner
   _zombieManager: {fileID: 1704363321}
-  _gridManager: {fileID: 0}
+  _gridManager: {fileID: 2042950401}
   _spawnOffset: 0.5
 --- !u!1 &1305974638
 GameObject:

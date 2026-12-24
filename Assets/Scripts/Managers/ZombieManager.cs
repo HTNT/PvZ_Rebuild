@@ -9,6 +9,8 @@ namespace PVZ_MVS.Scripts.Managers
 
         private List<Zombie>[] _zombiesByLane;
 
+        public int LaneCount => _laneCount;
+
         public int ActiveZombieCount{
             get{
                 int count = 0;

@@ -25,6 +25,12 @@ namespace PVZ_MVS.Scripts.Managers
             CreateSpawnPoints();
         }
 
+        public bool IsReady(ZombieManager manager)
+        {
+            return manager != null && manager == _zombieManager
+                && EnsureSpawnPoints() && _spawnPoints.Length == manager.LaneCount;
+        }
+
         public bool SpawnRandomZombie(ZombieData zombieData){
             if (!EnsureSpawnPoints()){
                 return false;
@@ -41,14 +47,14 @@ namespace PVZ_MVS.Scripts.Managers
                 return false;
             }
 
-            if (_zombieManager == null || !IsValidLane(lane)){
+            if (_zombieManager == null || !EnsureSpawnPoints() || !IsValidLane(lane)){
                 Debug.LogError($"Khong the spawn zombie o lane {lane}.");
                 return false;
             }
 
             Zombie zombiePrefab = zombieData.Prefab.GetComponent<Zombie>();
 
-            if (zombiePrefab == null){
+            if (zombiePrefab == null || zombiePrefab.Data != zombieData){
                 Debug.LogError("Zombie prefab can co component Zombie.");
                 return false;
             }

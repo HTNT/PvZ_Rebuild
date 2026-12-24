@@ -1,6 +1,7 @@
 using System;
 using PVZ_MVS.Scripts.Data;
 using UnityEngine;
+using PVZ_MVS.Scripts.Zombies;
 
 namespace PVZ_MVS.Scripts.Managers
 {
@@ -31,11 +32,46 @@ namespace PVZ_MVS.Scripts.Managers
         public event Action<int> OnWaveCompleted;
         public event Action OnAllWavesCompleted;
 
-        // private void Start(){
-        //     StartWaves();
-        // }
+        public event Action OnWaveFailed;
+
+        public bool CanStart()
+        {
+            if (_state != WaveState.Idle || _zombieSpawner == null
+                || !_zombieSpawner.IsReady(_zombieManager)
+                || _waves == null || _waves.Length == 0)
+            {
+                Debug.LogError("Wave setup is incomplete.", this);
+                return false;
+            }
+
+            foreach (var wave in _waves)
+            {
+                if (wave == null || wave.SpawnEntries == null || wave.SpawnEntries.Length == 0
+                    || Array.Exists(wave.SpawnEntries, InvalidEntry))
+                {
+                    Debug.LogError($"Invalid wave configuration: {wave}", this);
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private static bool InvalidEntry(WaveSpawnEntry entry)
+        {
+            return entry == null || entry.Count < 1 || entry.SpawnInterval < 0
+                || entry.ZombieDatas == null || entry.ZombieDatas.Length == 0
+                || Array.Exists(entry.ZombieDatas, data => data == null || data.Prefab == null
+                    || !data.Prefab.TryGetComponent<Zombie>(out var zombie) || zombie.Data != data);
+        }
+
+        private void FailWave()
+        {
+            enabled = false;
+            OnWaveFailed?.Invoke();
+        }
 
         private void Update(){
+            if (Time.timeScale == 0f) return;
             if (_state == WaveState.Spawning){
                 HandleSpawning();
                 return;
@@ -60,6 +96,12 @@ namespace PVZ_MVS.Scripts.Managers
         }
 
         private void HandleSpawning(){
+            if (_zombieSpawner == null || _zombieManager == null)
+            {
+                Debug.LogError("Spawn wave that bai.");
+                FailWave();
+                return;
+            }
             _spawnTimer -= Time.deltaTime;
 
             if (_spawnTimer > 0f){
@@ -72,17 +114,17 @@ namespace PVZ_MVS.Scripts.Managers
             if (entry.ZombieDatas == null || entry.ZombieDatas.Length == 0)
             {
                 Debug.LogError("WaveSpawnEntry chua co ZombieData.");
-                _state = WaveState.Idle;
+                FailWave();
                 return;
             }
             ZombieData randomZombieData = entry.ZombieDatas[
             UnityEngine.Random.Range(0, entry.ZombieDatas.Length)];
 
 
-            if (!_zombieSpawner.SpawnRandomZombie(randomZombieData))
+            if (_zombieSpawner == null || !_zombieSpawner.SpawnRandomZombie(randomZombieData))
             {
                 Debug.LogError("Spawn wave that bai.");
-                _state = WaveState.Idle;
+                FailWave();
                 return;
             }
 
@@ -126,7 +168,7 @@ namespace PVZ_MVS.Scripts.Managers
                 || wave.SpawnEntries == null
                 || wave.SpawnEntries.Length == 0){
                 Debug.LogError($"Wave {CurrentWaveNumber} khong co spawn entry.");
-                _state = WaveState.Idle;
+                FailWave();
                 return;
             }
 

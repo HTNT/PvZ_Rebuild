@@ -101,14 +101,12 @@ namespace PVZ_MVS.Scripts.Managers
                 return;
             }
 
+            if (_gameManager == null || !_gameManager.TryStartGame())
+                return;
+
             _isSelectionLocked = true;
             LockSelectedBar();
             gameObject.SetActive(false);
-
-            if (_gameManager != null)
-            {
-                _gameManager.StartGame();
-            }
         }
 
         private void CreateSelectionCards()
