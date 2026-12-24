@@ -24,6 +24,8 @@ namespace PVZ_MVS.Scripts.UI
         private void Awake()
         {
             CardStyle.Apply(_nameText, _costText);
+            GardenArt.Skin(GetComponent<Image>(), "Paper");
+            GetComponent<VerticalLayoutGroup>().padding = new RectOffset(5, 5, 5, 8);
             if (_button != null)
             {
                 _button.onClick.AddListener(SelectPlant);
@@ -71,6 +73,7 @@ namespace PVZ_MVS.Scripts.UI
                 return;
             }
 
+            gameObject.SetActive(true);
             _plantData = plantData;
             Frame.color = Color.white;
 
@@ -103,6 +106,7 @@ namespace PVZ_MVS.Scripts.UI
 
         public void Clear()
         {
+            gameObject.SetActive(false);
             _plantData = null;
             Frame.color = new Color(.13f,.26f,.26f,.7f);
             _plantPlacement = null;

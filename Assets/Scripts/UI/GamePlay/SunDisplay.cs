@@ -8,6 +8,8 @@ namespace PVZ_MVS.Scripts.UI
         [SerializeField] SunManager _sunManager;
         [SerializeField] TMP_Text _text;
 
+        private void Awake() => GardenArt.Sun(_text);
+
         private void OnEnable()
         {
             if (_sunManager == null || _text == null) return;

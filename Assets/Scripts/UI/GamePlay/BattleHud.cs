@@ -54,10 +54,16 @@ namespace PVZ_MVS.Scripts.UI
             UnityEngine.Events.UnityAction action)
         {
             var image = Panel(parent, title, x, y, 198, 58, Mint);
+            GardenArt.Skin(image, title == "Shovel" ? "Honey" : "Mint");
             var button = image.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             button.onClick.AddListener(action);
             var label = Label(image.transform, title, 26);
+            if (title == "Shovel" || title == "Pause")
+            {
+                GardenArt.Icon(image.transform, title == "Pause" ? "Pause" : "Spade", -64, 3, 39);
+                label.margin = new Vector4(40, 0, 0, 5);
+            }
             label.color = Ink;
             return label;
         }
@@ -67,6 +73,7 @@ namespace PVZ_MVS.Scripts.UI
             _game = GetComponent<GameManager>();
             _waves = _game.Waves;
             _tools = Panel(_canvas, "Battle tools", -249, -84, 458, 144, Ink);
+            GardenArt.Skin(_tools, "Frame");
             _tools.rectTransform.anchorMin = _tools.rectTransform.anchorMax = Vector2.one;
             _waveLabel = Label(Panel(_tools.transform, "Wave", 0, 44, 420, 40, Color.clear).transform, "", 26);
             var track = Panel(_tools.transform, "Track", 0, 15, 420, 8, Color.gray);
@@ -75,11 +82,13 @@ namespace PVZ_MVS.Scripts.UI
             _shovel = ActionButton(_tools.transform, "Shovel", -110, -28, _placement.ToggleShovel);
             ActionButton(_tools.transform, "Pause", 110, -28, _game.TogglePause);
             _banner = Label(Panel(_canvas, "Wave banner", 0, 190, 550, 74, Ink).transform, "", 36);
+            GardenArt.Skin(_banner.transform.parent.GetComponent<Image>(), "Frame");
             _banner.transform.parent.GetComponent<Image>().raycastTarget = false;
             _modal = Panel(_canvas, "Pause menu", 0, 0, 0, 0, new Color(0, .06f, .1f, .77f));
             _modal.rectTransform.anchorMin = Vector2.zero;
             _modal.rectTransform.anchorMax = Vector2.one;
             var box = Panel(_modal.transform, "Pause options", 0, 0, 520, 240, Ink);
+            GardenArt.Skin(box, "Frame");
             Label(Panel(box.transform, "Title", 0, 50, 400, 72, Color.clear).transform, "Paused", 52);
             ActionButton(box.transform, "Resume", -110, -45, _game.TogglePause);
             ActionButton(box.transform, "Main menu", 110, -45, FindAnyObjectByType<GameResultUI>().ReturnToMainMenu);

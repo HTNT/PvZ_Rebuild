@@ -55,6 +55,13 @@ namespace PVZ_MVS.Scripts.UI
         private void Awake()
         {
             CardStyle.Apply(_nameText, _costText);
+            GardenArt.Skin(_backgroundImage, "Paper");
+            var layout = GetComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(10, 10, 10, 14);
+            _normalColor = Color.white;
+            _selectedColor = new Color(.55f, 1f, .79f);
+            _nameText.fontSizeMax = 25;
+            _costText.fontSizeMax = 28;
             RefreshView();
 
             if (_button != null)
